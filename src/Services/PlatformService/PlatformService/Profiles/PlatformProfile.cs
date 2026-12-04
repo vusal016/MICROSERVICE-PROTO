@@ -9,7 +9,7 @@ namespace PlatformService.Profiles
         public PlatformProfile()
         {
             CreateMap<Platform, PlatformReadDto>();
-            CreateMap<PlatformCreate, Platform>();
+            CreateMap<PlatformCreateDto, Platform>();
         }
     }
 }

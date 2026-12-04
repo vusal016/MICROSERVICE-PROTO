@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\OneDrive\\Desktop\\PROTO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj": {}
+    "C:\\Users\\User\\OneDrive\\Desktop\\PORTFOLIO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\OneDrive\\Desktop\\PROTO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj": {
+    "C:\\Users\\User\\OneDrive\\Desktop\\PORTFOLIO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\OneDrive\\Desktop\\PROTO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj",
+        "projectUniqueName": "C:\\Users\\User\\OneDrive\\Desktop\\PORTFOLIO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj",
         "projectName": "PlatformService",
-        "projectPath": "C:\\Users\\User\\OneDrive\\Desktop\\PROTO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj",
+        "projectPath": "C:\\Users\\User\\OneDrive\\Desktop\\PORTFOLIO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\OneDrive\\Desktop\\PROTO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\obj\\",
+        "outputPath": "C:\\Users\\User\\OneDrive\\Desktop\\PORTFOLIO\\MICROSERVICE-PROTO\\src\\Services\\PlatformService\\PlatformService\\obj\\",
         "projectStyle": "PackageReference",
         "centralPackageVersionsManagementEnabled": true,
         "fallbackFolders": [
