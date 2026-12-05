@@ -1,0 +1,83 @@
+{
+  "ContentRoots": [
+    "/app/obj/Debug/net10.0/jsmodules/",
+    "/app/obj/Debug/net10.0/compressed/",
+    "/app/obj/Debug/net10.0/HotReload/"
+  ],
+  "Root": {
+    "Children": {
+      "PlatformService.modules.json": {
+        "Children": null,
+        "Asset": {
+          "ContentRootIndex": 0,
+          "SubPath": "jsmodules.build.manifest.json"
+        },
+        "Patterns": null
+      },
+      "PlatformService.modules.json.gz": {
+        "Children": null,
+        "Asset": {
+          "ContentRootIndex": 1,
+          "SubPath": "u23or2ziy7-{0}-ysew0n4kjn-ysew0n4kjn.gz"
+        },
+        "Patterns": null
+      },
+      "_framework": {
+        "Children": {
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 2,
+              "SubPath": "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js"
+            },
+            "Patterns": null
+          },
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js.gz": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 1,
+              "SubPath": "a09dtutvc9-{0}-jeah9u83bf-jeah9u83bf.gz"
+            },
+            "Patterns": null
+          },
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 2,
+              "SubPath": "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js"
+            },
+            "Patterns": null
+          },
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js.gz": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 1,
+              "SubPath": "1gpnv6u8xt-{0}-tchfgznwy8-tchfgznwy8.gz"
+            },
+            "Patterns": null
+          },
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.v1vy2to33n.lib.module.js": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 2,
+              "SubPath": "Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js"
+            },
+            "Patterns": null
+          },
+          "Microsoft.NET.Sdk.BlazorWeb.HotReload.v1vy2to33n.lib.module.js.gz": {
+            "Children": null,
+            "Asset": {
+              "ContentRootIndex": 1,
+              "SubPath": "swxuf2brbo-{0}-v1vy2to33n-v1vy2to33n.gz"
+            },
+            "Patterns": null
+          }
+        },
+        "Asset": null,
+        "Patterns": null
+      }
+    },
+    "Asset": null,
+    "Patterns": null
+  }
+}
