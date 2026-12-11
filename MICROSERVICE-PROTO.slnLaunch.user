@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "src\\Services\\PlatformService\\PlatformService\\PlatformService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\CommandService\\CommandsService\\CommandsService.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
