@@ -11,9 +11,6 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-//InMemory Database:
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseInMemoryDatabase("InMem"));
 
 builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
 
@@ -21,9 +18,24 @@ builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
 //Ozu arxada HttpClienti yaradir ve Handelri pooldan istifade edir.
 builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
 
-builder.Services.AddAutoMapper(cfg=>cfg.AddProfile<PlatformProfile>());
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<PlatformProfile>());
 
 Console.WriteLine($"Command Service endpoint");
+switch (builder.Environment.EnvironmentName)
+{
+    case "Development":
+        //Inmeomory Database:
+        builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseInMemoryDatabase("InMem"));
+        break;
+    case "Production":
+        Console.WriteLine("--->Using SqlServer");
+        builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("PlatformsConn")));
+        break;
+    default:
+        break;
+}
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -31,7 +43,6 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
