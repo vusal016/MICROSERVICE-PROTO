@@ -1,0 +1,56 @@
+# Kubernetes API versiyası
+apiVersion: apps/v1
+
+# Deployment resursu yaradır
+kind: Deployment
+
+metadata:
+  # Deployment-in adı
+  name: commands-depl
+
+spec:
+  # 1 Pod işlək vəziyyətdə saxlanılsın
+  replicas: 1
+
+  # Hansı Pod-ları idarə edəcəyini müəyyən edir
+  selector:
+    matchLabels:
+      app: commandservice
+
+  # Yaradılacaq Pod-un şablonu
+  template:
+    metadata:
+      # Pod-a veriləcək label
+      labels:
+        app: commandservice
+
+    # Pod daxilindəki container-lərin konfiqurasiyası
+    spec:
+      containers:
+        - name: commandservice # Container-in adı
+          image: vusal016/commandservice:latest # İstifadə ediləcək Docker Image
+
+---
+# Kubernetes API versiyası
+apiVersion: v1
+
+# Service resursu yaradır
+kind: Service
+
+metadata:
+  # Service-in adı
+  name: commands-clusterip-srv
+
+spec:
+  # Yalnız Cluster daxilindən girişə icazə verir
+  type: ClusterIP
+
+  # Bu label-ə sahib Pod-ları tapır
+  selector:
+    app: commandservice
+
+  ports:
+    - name: commandservice # Port konfiqurasiyasının adı
+      protocol: TCP # İstifadə edilən şəbəkə protokolu
+      port: 80 # Service-in portu
+      targetPort: 8080 # Pod daxilində tətbiqin dinlədiyi port

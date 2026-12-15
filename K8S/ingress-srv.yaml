@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress # Ingress resursu yaradır
+
+metadata:
+  name: ingress-srv # Ingress-in adı
+
+spec:
+  ingressClassName: nginx # NGINX Ingress Controller istifadə et
+
+  rules:
+    - host: acme.com # Bu domain-dən gələn request-lərə bax
+      http:
+        paths:
+          - path: /api/platforms # Bu URL path-i uyğun gəlsə
+            pathType: Prefix
+            backend:
+              service:
+                name: platforms-clusterip-srv # Bu Service-ə göndər
+                port:
+                  number: 80 
+          - path: /api/c/platforms
+            pathType: Prefix
+            backend:
+              service:
+                name: commands-clusterip-srv 
+                port:
+                  number: 80 
