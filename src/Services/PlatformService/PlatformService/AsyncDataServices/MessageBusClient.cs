@@ -14,8 +14,8 @@ namespace PlatformService.AsyncDataServices
             Port = configuration.GetValue<int>("RabbitMQPort", 5672)
         };
 
-        private IConnection? _connection;
-        private IChannel? _channel;
+        private IConnection _connection;
+        private IChannel _channel;
 
         private Task RabbitMQ_ConnectionShutdownAsync(object? sender, ShutdownEventArgs e)
         {
