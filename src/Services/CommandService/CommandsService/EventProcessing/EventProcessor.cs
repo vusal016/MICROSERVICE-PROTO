@@ -16,7 +16,7 @@ namespace CommandsService.EventProcessing
             switch (eventType)
             {
                 case EventType.PlatformPublished:
-                    //To do 
+                    AddPlatform(message);
                     break;
                 default:
                     break;
