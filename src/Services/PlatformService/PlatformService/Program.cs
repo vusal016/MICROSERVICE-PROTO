@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.Profiles;
+using PlatformService.SyncDataServices.Grpc;
 using PlatformService.SyncDataServices.Http;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +23,8 @@ builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<PlatformProfile>());
 
 builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
+
+builder.Services.AddGrpc();
 
 Console.WriteLine($"Command Service endpoint");
 switch (builder.Environment.EnvironmentName)
@@ -53,5 +56,8 @@ app.UseAuthorization();
 PrepDb.PrepPopulation(app, builder.Environment.IsProduction());
 
 app.MapControllers();
+
+//Grpc servisini qeyd edirik ki, client onu tapa bilsin.
+app.MapGrpcService<GrpcPlatformService>();
 
 app.Run();
