@@ -1,0 +1,31 @@
+﻿syntax="proto3"; // Protobuf sintaksisinin 3-cü versiyasından istifadə edirik.
+
+option csharp_namespace = "PlatformService"; // Generasiya olunacaq C# kodlarının namespace-i.
+
+// gRPC servisinin adıdır.
+// Bu servis vasitəsilə digər microservice-lər PlatformService ilə əlaqə saxlayacaq.
+service GrpcPlatform{
+     // gRPC metodudur.
+    // GetAllPlatforms: metodun adı.
+    // GetAllRequest: client-in göndərdiyi Request.
+    // PlatformResponse: serverin qaytardığı Response.
+	rpc GetAllPlatforms(GetAllRequest) returns (PlatformResponse);
+}
+
+// Metoda göndərilən Request modelidir.
+// Boşdur, çünki bütün platformaları əldə etmək üçün əlavə parametrə ehtiyac yoxdur.
+message GetAllRequest {
+}
+// Serverin client-ə qaytaracağı Response modelidir.
+message GrpcPlatformModel {
+	int32 platformId = 1;
+	string name = 2;
+	string publisher = 3;
+}
+
+     // repeated: siyahı, yəni bir neçə GrpcPlatformModel saxlaya bilər.
+    // platforms: siyahının adıdır.
+    // = 1: Protobuf field nömrəsidir.
+message PlatformResponse {
+	repeated GrpcPlatformModel platforms = 1;
+}

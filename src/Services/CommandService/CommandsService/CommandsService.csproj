@@ -6,10 +6,18 @@
   </PropertyGroup>
   <ItemGroup>
 	  <PackageReference Include="AutoMapper" />
+	  <PackageReference Include="Google.Protobuf" />
+	  <PackageReference Include="Grpc.Net.Client" />
+	  <PackageReference Include="Grpc.Tools">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
 	  <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
 	  <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
+	  <PackageReference Include="RabbitMQ.Client" />
 	  <PackageReference Include="Swashbuckle.AspNetCore" />
+	  <Protobuf Include="Protos\platforms.proto" GrpcServices="Client" />
   </ItemGroup>
 </Project>

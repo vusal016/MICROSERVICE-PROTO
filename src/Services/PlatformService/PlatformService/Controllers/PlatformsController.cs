@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.Dtos;
 using PlatformService.Models;
@@ -11,7 +12,8 @@ namespace PlatformService.Controllers
     [ApiController]
     public class PlatformsController(IPlatformRepo platform,
                                      IMapper mapper,
-                                     ICommandDataClient commandDataClient) : ControllerBase
+                                     ICommandDataClient commandDataClient,
+                                     IMessageBusClient messageBusClient) : ControllerBase
     {
         [HttpGet]
         public ActionResult<IEnumerable<PlatformReadDto>> GetPlatforms()
@@ -39,6 +41,8 @@ namespace PlatformService.Controllers
             platform.CreatePlatform(platformModel);
             platform.SaveChanges();
             var platformReadDto = mapper.Map<PlatformReadDto>(platformModel);
+
+            //Sinxron mesajlaşma
             try
             {
                 await commandDataClient.SendPlatformToCommand(platformReadDto);
@@ -47,6 +51,19 @@ namespace PlatformService.Controllers
             {
                 Console.WriteLine($"Could not send platform to command: {ex.Message}");
             }
+            //Asinxron mesajlaşma
+            try
+            {
+                var platformPublishedDto = mapper.Map<PlatformPublishedDto>(platformReadDto);
+                platformPublishedDto.Event = "Platform_Published";
+                await messageBusClient.PublishNewPlatform(platformPublishedDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Could not send platform to command: {ex.Message}");
+                throw;
+            }
+
 
             return mapper.Map<PlatformReadDto>(platformModel);
         }
