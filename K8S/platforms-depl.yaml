@@ -33,4 +33,8 @@ spec:
     - name: platformservice
       protocol: TCP
       port: 80
-      targetPort: 8080  
+      targetPort: 80 
+    - name: platform-grpc
+      protocol: TCP
+      port: 666
+      targetPort: 666
